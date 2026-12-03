@@ -15,9 +15,9 @@ npm install
 npm run dev
 ```
 
-4. Open the URL shown in the terminal (usually **http://localhost:4321**).
+4. Open the URL shown in the terminal (usually **http://localhost:4321/astro-beginner-cv**).
 
-The CV is that address. A second page explains the code: **http://localhost:4321/explain**.
+The CV is that address. A second page explains Astro and the file structure: **http://localhost:4321/astro-beginner-cv/structure-explanation**.
 
 Other useful commands:
 
@@ -28,11 +28,14 @@ Other useful commands:
 
 ---
 
-## Line-by-line explanation
+## Structure explanation
 
-**http://localhost:4321/explain** — only while `npm run dev` is running.
+**http://localhost:4321/astro-beginner-cv/structure-explanation** — only while `npm run dev` is running.
 
-This page is the `Explanation` component (`src/components/Explanation.astro`), shown by `src/pages/explain.astro`. It is a beginner guide to an Astro component in general: where the HTML, the CSS, and the JavaScript go inside one `.astro` file. German first, English second.
+This page is the `Explanation` component (`src/components/Explanation.astro`), shown by `src/pages/structure-explanation.astro`. German beginner guide in two parts:
+
+1. **Was ist Astro?** — short overview (what Astro is, what it can do, including UI islands from React/Vue/etc.)
+2. **Ein Astro-Bauteil** — where HTML, CSS, and JavaScript go inside one `.astro` file
 
 An illustrated file map shows the four zones, top to bottom:
 
@@ -67,10 +70,10 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 │   │   ├── SoftSkills.astro
 │   │   ├── Languages.astro
 │   │   ├── CvDownload.astro
-│   │   └── Explanation.astro  ← line-by-line lesson (DE + EN)
+│   │   └── Explanation.astro  ← overview + was kommt wohin (DE)
 │   ├── layouts/Layout.astro
 │   ├── pages/index.astro ← assembles the page from JSON
-│   ├── pages/explain.astro ← lesson page at /explain
+│   ├── pages/structure-explanation.astro ← lesson page at /structure-explanation
 │   ├── styles/cv-global-styles.css  ← shared palette + page layout
 │   └── scripts/cv-global-actions.js ← global JS (e.g. fireConfetti)
 └── package.json
@@ -81,7 +84,7 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 | `src/data/cv-raw-data.json` | All text and lists for the CV |
 | `src/types/cv.ts` | TypeScript shapes for the JSON (do not edit) |
 | `src/components/` | One file per section; data comes in as props ([Astro Components docs](https://docs.astro.build/en/basics/astro-components/)) |
-| `src/pages/explain.astro` | Lesson page. Open **http://localhost:4321/explain** while the dev server is running |
+| `src/pages/structure-explanation.astro` | Lesson page. Open **http://localhost:4321/astro-beginner-cv/structure-explanation** while the dev server is running |
 | `src/styles/cv-global-styles.css` | Shared colors, fonts, page sheet |
 | `src/components/*.astro` `<style>` | Styles that belong to one component only (e.g. Card border) |
 | `src/scripts/cv-global-actions.js` | Global JS helpers (e.g. `fireConfetti`) |
@@ -203,6 +206,29 @@ If you add a **new** Lucide icon name, also list it in `astro.config.mjs` under 
 - astro-icon: MIT license
 
 License texts are kept in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+---
+
+## GitHub Project setup (trainers)
+
+Local helper (gitignored): `scripts/setup-github-project.sh`
+
+Creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
+
+Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `jq`.
+
+```sh
+# Example: Project #6
+./scripts/setup-github-project.sh 6
+```
+
+```sh
+# Any org project number
+./scripts/setup-github-project.sh <project-number>
+```
+
+Afterward in the board UI: **Group by → Gruppe**.  
+Do **not** re-run on a board that already has the tickets — it will create duplicates.
 
 ---
 

@@ -1,21 +1,71 @@
 ---
 /**
- * Explanation — a beginner guide to an Astro component (.astro file).
- * It shows the four zones of one file and what goes where:
- * JavaScript (build), HTML, CSS (only this file), JavaScript (browser).
- * German first, English second.
+ * Structure explanation — Astro overview + beginner guide to a .astro file.
+ * German only for now; English page later.
  */
+type CapTone = 'purple' | 'blue' | 'orange' | 'green';
+
+type Capability = {
+	id: string;
+	title: string;
+	text: string;
+	tone: CapTone;
+};
+
+const capabilities: Capability[] = [
+	{
+		id: 'cap-pages',
+		title: 'Seiten & Routen',
+		text: 'Jede Datei in src/pages/ wird zu einer Adresse im Browser.',
+		tone: 'purple',
+	},
+	{
+		id: 'cap-components',
+		title: 'Bauteile (.astro)',
+		text: 'HTML, CSS und Build-JavaScript in einer Datei — wiederverwendbar.',
+		tone: 'blue',
+	},
+	{
+		id: 'cap-content',
+		title: 'Inhalt',
+		text: 'Texte und Listen aus JSON, Markdown oder Content Collections.',
+		tone: 'orange',
+	},
+	{
+		id: 'cap-styles',
+		title: 'Styles',
+		text: 'CSS nur für ein Bauteil, oder global für die ganze Seite.',
+		tone: 'green',
+	},
+	{
+		id: 'cap-public',
+		title: 'Dateien (public/)',
+		text: 'Bilder, PDFs und andere Assets ohne Extra-Schritt.',
+		tone: 'purple',
+	},
+	{
+		id: 'cap-islands',
+		title: 'Inseln (andere Frameworks)',
+		text: 'Braucht du etwas Fertiges, das nur als React- oder Vue-Komponente existiert — z. B. einen Datepicker wie react-day-picker? Dann bindest du genau dieses Bauteil als Insel ein. Der Rest der Seite bleibt normales Astro-HTML. Offiziell u. a. React, Vue, Svelte; Angular geht über Community-Integrationen.',
+		tone: 'blue',
+	},
+	{
+		id: 'cap-deploy',
+		title: 'Build & Deploy',
+		text: 'Ein fertiger Ordner für GitHub Pages, Netlify und Co.',
+		tone: 'orange',
+	},
+];
+
 type Zone = {
 	id: string;
 	tag: string;
 	kind: 'js-build' | 'html' | 'css' | 'js-browser';
-	labelDe: string;
-	labelEn: string;
-	whatDe: string;
-	whatEn: string;
+	label: string;
+	what: string;
 	code: string;
-	noteDe?: string;
-	noteEn?: string;
+	examples?: { code: string; meaning: string }[];
+	note?: string;
 };
 
 const zones: Zone[] = [
@@ -23,59 +73,57 @@ const zones: Zone[] = [
 		id: 'zone-build',
 		tag: '--- … ---',
 		kind: 'js-build',
-		labelDe: 'Oben: JavaScript',
-		labelEn: 'Top: JavaScript',
-		whatDe: 'Ganz oben, zwischen den drei Strichen, kommt JavaScript hin. Es läuft, wenn Astro die Seite baut — nicht im Browser. Hier holst du andere Bausteine (import), nimmst Daten an (props) und machst Variablen.',
-		whatEn: 'At the very top, between the three dashes, goes JavaScript. It runs when Astro builds the page — not in the browser. Here you bring in other building blocks (import), take in data (props), and make variables.',
+		label: 'Oben: JavaScript (beim Bauen)',
+		what: 'Zwischen den drei Strichen. Läuft einmal auf deinem Computer, wenn Astro die Seite baut. Bereitet Daten vor. Der Besucher sieht diesen Code nie. (Anders als Punkt 4.)',
 		code: `---
 import Card from './Card.astro';
 const name = 'Anna';
 ---`,
-		noteDe: 'Leer lassen ist okay. Wenn du keine Daten und keine Importe brauchst, lässt du nur --- und --- stehen oder weg.',
-		noteEn: 'Empty is fine. If you need no data and no imports, you can leave just --- and --- or none at all.',
+		examples: [
+			{ code: "import Card from './Card.astro'", meaning: 'andere Datei holen' },
+			{ code: "const name = 'Anna'", meaning: 'Variable machen' },
+			{ code: 'const { email } = Astro.props', meaning: 'Daten annehmen' },
+		],
+		note: 'Brauchst du nichts davon? Dann kannst du diesen Teil leer lassen. Faustregel: Daten vorbereiten → hier oben.',
 	},
 	{
 		id: 'zone-html',
 		tag: '<h1> <p> …',
 		kind: 'html',
-		labelDe: 'Mitte: HTML',
-		labelEn: 'Middle: HTML',
-		whatDe: 'In der Mitte kommt dein HTML hin: die sichtbare Struktur. Überschriften, Text, Bilder, Links. Mit geschweiften Klammern { } setzt du einen Wert aus dem oberen Teil ein.',
-		whatEn: 'In the middle goes your HTML: the visible structure. Headings, text, images, links. With curly braces { } you drop in a value from the top part.',
+		label: 'Mitte: HTML',
+		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert von oben.',
 		code: `<h1>Hallo {name}</h1>
 <p>Willkommen auf meiner Seite.</p>`,
-		noteDe: 'Das ist normales HTML. Das einzige Neue: { } holt einen Wert von oben.',
-		noteEn: 'This is normal HTML. The only new thing: { } pulls in a value from the top.',
+		note: 'Normales HTML. Neu ist nur { }.',
 	},
 	{
 		id: 'zone-css',
 		tag: '<style> … </style>',
 		kind: 'css',
-		labelDe: 'Unten: CSS',
-		labelEn: 'Bottom: CSS',
-		whatDe: 'Dein CSS kommt in einen <style>-Block. Es gilt nur für dieses eine Bauteil, nicht für die ganze Seite. Du kannst nichts an einer anderen Stelle kaputt machen.',
-		whatEn: 'Your CSS goes in a <style> block. It applies only to this one component, not to the whole page. You cannot break anything somewhere else.',
+		label: 'Unten: CSS',
+		what: 'In einem <style>-Block. Gilt nur für dieses Bauteil, nicht für die ganze Seite.',
 		code: `<style>
   h1 { color: purple; }
   p { font-size: 1.1rem; }
 </style>`,
-		noteDe: 'Nur für dieses Bauteil. Soll eine Farbe oder Schrift auf der GANZEN Seite gelten, kommt sie nicht hierher, sondern in die gemeinsame Datei cv-global-styles.css.',
-		noteEn: 'Only for this component. If a color or font should apply to the WHOLE page, it does not go here but into the shared file cv-global-styles.css.',
+		note: 'Farbe oder Schrift für die GANZE Seite? → src/styles/cv-global-styles.css',
 	},
 	{
 		id: 'zone-browser',
 		tag: '<script> … </script>',
 		kind: 'js-browser',
-		labelDe: 'Unten: JavaScript',
-		labelEn: 'Bottom: JavaScript',
-		whatDe: 'JavaScript, das im Browser laufen soll, kommt in einen <script>-Block — zum Beispiel auf einen Klick reagieren. Viele Bauteile brauchen gar keins.',
-		whatEn: 'JavaScript that should run in the browser goes in a <script> block — for example reacting to a click. Many components need none at all.',
+		label: 'Unten: JavaScript (im Browser)',
+		what: 'In einem <script>-Block. Läuft später beim Besucher — jedes Mal, wenn die Seite offen ist. Reagiert auf Klicks. Viele Bauteile brauchen keins. (Anders als Punkt 1.)',
 		code: `<script>
   const btn = document.querySelector('button');
   btn.addEventListener('click', () => alert('Hi'));
 </script>`,
-		noteDe: 'Das ist normales JavaScript. Soll Code auf der ganzen Seite laufen, kommt er in eine gemeinsame Datei wie scripts/cv-global-actions.js.',
-		noteEn: 'This is normal JavaScript. If code should run across the whole site, it goes in a shared file like scripts/cv-global-actions.js.',
+		examples: [
+			{ code: "querySelector('button')", meaning: 'Element suchen' },
+			{ code: "addEventListener('click', …)", meaning: 'auf Klick reagieren' },
+			{ code: 'scroll / hashchange', meaning: 'auf Scrollen reagieren' },
+		],
+		note: 'Code für die ganze Seite? → src/scripts/cv-global-actions.js. Faustregel: auf den Nutzer reagieren → hier unten.',
 	},
 ];
 
@@ -85,89 +133,172 @@ const kindLabel: Record<Zone['kind'], string> = {
 	css: 'CSS',
 	'js-browser': 'JavaScript',
 };
+
+const toc = [
+	{ href: '#was-ist-astro', label: 'Was ist Astro?' },
+	{ href: '#was-kann-astro', label: 'Was kann Astro?' },
+	...capabilities.map((c) => ({ href: `#${c.id}`, label: c.title })),
+	{ href: '#astro-bauteil', label: 'Ein Astro-Bauteil' },
+	...zones.map((z, i) => ({ href: `#${z.id}`, label: `${i + 1}. ${z.label}` })),
+];
 ---
 
-<article class="explain">
+<article class="explain" id="top">
 	<p class="explain-back">
-		<a href="/">← <span lang="de">Zurück zum CV</span> · <span lang="en">Back to the CV</span></a>
+		<a href={import.meta.env.BASE_URL}>← Zurück zum CV</a>
 	</p>
 
-	<header class="explain-intro">
-		<h1><span lang="de">Ein Astro-Bauteil</span> <span lang="en">An Astro component</span></h1>
-		<p lang="de">
-			Eine <code>.astro</code>-Datei ist ein Bauteil. Sie hat feste Plätze: einen für JavaScript, einen für HTML, einen für CSS. Hier siehst du, was wohin kommt.
+	<details class="toc">
+		<summary class="toc-title">Inhalt</summary>
+		<nav aria-label="Inhalt">
+			<ol class="toc-list">
+				{
+					toc.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ol>
+		</nav>
+	</details>
+
+	<header class="explain-intro" id="was-ist-astro">
+		<h1>Was ist Astro?</h1>
+		<p>
+			Astro ist ein Werkzeug, um Websites zu bauen — besonders solche mit viel Inhalt und wenig Schnickschnack:
+			CV, Portfolio, Blog, Docs.
 		</p>
-		<p lang="en">
-			An <code>.astro</code> file is one component. It has fixed places: one for JavaScript, one for HTML, one for CSS. Here you see what goes where.
+		<p>Es liefert vor allem schnelles HTML und CSS. JavaScript kommt nur dazu, wo Interaktion wirklich nötig ist.</p>
+		<p>Genau deshalb haben wir Astro gewählt:</p>
+		<ul class="intro-bullets">
+			<li>
+				<strong>Schnell</strong> — wenig JavaScript im Browser, die Seite lädt zügig.
+			</li>
+			<li>
+				<strong>Gut für SEO</strong> — Suchmaschinen bekommen fertiges HTML, nicht erst Inhalt nach schwerem
+				JavaScript.
+			</li>
+		</ul>
+		<p>Du arbeitest mit Astro-Bauteilen.</p>
+		<p>
+			Brauchst du etwas aus einer Library, die nur React, Vue oder Angular anbietet (kein fertiges Astro-Bauteil)?
+			Dann kannst du diese fremde Komponente trotzdem einbinden — als kleine „Insel“ auf einer sonst ruhigen Seite.
 		</p>
 	</header>
 
-	<!-- Illustrated file: the four zones stacked, top to bottom -->
-	<figure class="filemap" aria-label="Astro file zones">
+	<section class="overview" id="was-kann-astro">
+		<h2>Was kann Astro?</h2>
+		<div class="overview-list">
+			{
+				capabilities.map((item, index) => (
+					<details id={item.id} class:list={['cap', `cap--${item.tone}`]}>
+						<summary class="cap-summary">
+							<span class="cap-step">{index + 1}</span>
+							<span class="cap-title">{item.title}</span>
+						</summary>
+						<p class="cap-text">{item.text}</p>
+					</details>
+				))
+			}
+		</div>
+		<p class="overview-project">
+			Dieses CV ist so ein Astro-Projekt: Daten in <code>cv-raw-data.json</code>, Abschnitte als Bauteile,
+			unten die Dateistruktur eines <code>.astro</code>-Bauteils.
+		</p>
+		<p class="overview-next">
+			<a href="#astro-bauteil">Weiter: Ein Astro-Bauteil →</a>
+		</p>
+	</section>
+
+	<header class="explain-intro" id="astro-bauteil">
+		<h1>Ein Astro-Bauteil</h1>
+		<p>
+			Eine <code>.astro</code>-Datei hat feste Plätze: JavaScript, HTML, CSS. Hier siehst du, was wohin kommt.
+		</p>
+	</header>
+
+	<section class="zone zone--order">
+		<h2><span class="zone-heads">Die Reihenfolge</span></h2>
+		<p>Immer in dieser Reihenfolge:</p>
+		<pre><code>{`---
+// JavaScript (beim Bauen)
+---
+
+<!-- HTML -->
+
+<style>  /* CSS, nur diese Datei */ </style>
+<script> // JavaScript (im Browser) </script>`}</code></pre>
+	</section>
+
+	<figure class="filemap" aria-label="Zonen in einer Astro-Datei">
 		{
 			zones.map((zone) => (
 				<a class:list={['filemap-zone', `is-${zone.kind}`]} href={`#${zone.id}`}>
 					<span class="filemap-code">{zone.tag}</span>
-					<span class="filemap-label">
-						<span lang="de">{zone.labelDe}</span>
-						<span lang="en">{zone.labelEn}</span>
-					</span>
+					<span class="filemap-label">{zone.label}</span>
 				</a>
 			))
 		}
 	</figure>
 
-	<p class="filemap-hint">
-		<span lang="de">Tippe auf eine Zeile, um dorthin zu springen. Reihenfolge von oben nach unten.</span>
-		<span lang="en">Tap a row to jump there. Order is top to bottom.</span>
+	<p>
+		JavaScript steht zweimal da — oben und unten — weil es zwei Momente gibt. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
 	</p>
+
+	<p class="filemap-hint">Klicke auf eine Zeile → springe dorthin.</p>
 
 	{
 		zones.map((zone, index) => (
-			<section id={zone.id} class:list={['zone', `zone--${zone.kind}`]}>
-				<h2>
+			<details id={zone.id} class:list={['zone', 'zone-acc', `zone--${zone.kind}`]}>
+				<summary class="zone-summary">
 					<span class="zone-step">{index + 1}</span>
-					<span class="zone-heads">
-						<span lang="de">{zone.labelDe}</span>
-						<span lang="en">{zone.labelEn}</span>
-					</span>
+					<span class="zone-heads">{zone.label}</span>
 					<span class="zone-kind">{kindLabel[zone.kind]}</span>
-				</h2>
+				</summary>
 
-				<p class="zone-what" lang="de">{zone.whatDe}</p>
-				<p class="zone-what" lang="en">{zone.whatEn}</p>
+				<p class="zone-what">{zone.what}</p>
 
 				<pre><code>{zone.code}</code></pre>
 
-				{zone.noteDe && (
-					<div class="zone-note">
-						<p lang="de">{zone.noteDe}</p>
-						<p lang="en">{zone.noteEn}</p>
+				{zone.examples && (
+					<div class="zone-examples">
+						<p class="zone-examples-title">Was kommt hierhin?</p>
+						<ul>
+							{zone.examples.map((ex) => (
+								<li>
+									<code>{ex.code}</code> — {ex.meaning}
+								</li>
+							))}
+						</ul>
 					</div>
 				)}
-			</section>
+
+				{zone.note && (
+					<div class="zone-note">
+						<p>{zone.note}</p>
+					</div>
+				)}
+			</details>
 		))
 	}
 
-	<section class="zone zone--order">
-		<h2>
-			<span class="zone-heads">
-				<span lang="de">Die Reihenfolge</span>
-				<span lang="en">The order</span>
-			</span>
-		</h2>
-		<p lang="de">In der Datei stehen die Teile immer so: zuerst JavaScript zwischen <code>---</code>, dann das HTML, dann <code>&lt;style&gt;</code> und <code>&lt;script&gt;</code>.</p>
-		<p lang="en">In the file the parts always come like this: first JavaScript between <code>---</code>, then the HTML, then <code>&lt;style&gt;</code> and <code>&lt;script&gt;</code>.</p>
-		<pre><code>{`---
-// JavaScript (beim Bauen / at build)
----
-
-<!-- HTML -->
-
-<style>  /* CSS, nur diese Datei / this file only */ </style>
-<script> // JavaScript (im Browser / in the browser) </script>`}</code></pre>
-	</section>
+	<p class="explain-top">
+		<a href="#top">↑ Nach oben</a>
+	</p>
 </article>
+
+{/* Open the target accordion when jumping via TOC / filemap hash */}
+<script>
+	function openHashTarget() {
+		const id = location.hash.slice(1);
+		if (!id) return;
+		const el = document.getElementById(id);
+		if (el instanceof HTMLDetailsElement) el.open = true;
+	}
+	openHashTarget();
+	window.addEventListener('hashchange', openHashTarget);
+</script>
 
 <style>
 	.explain {
@@ -182,14 +313,205 @@ const kindLabel: Record<Zone['kind'], string> = {
 		margin-bottom: var(--space);
 	}
 
+	.toc {
+		margin: 0 0 calc(var(--space) * 1.5);
+		padding: 0.75rem 1rem;
+		background: #fff;
+		border: 2px solid var(--grid);
+		border-radius: 0.75rem;
+	}
+
+	.toc-title {
+		font-family: var(--font-title);
+		font-weight: 700;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.toc-title::-webkit-details-marker {
+		display: none;
+	}
+
+	.toc-title::before {
+		content: '▸ ';
+		color: var(--purple);
+	}
+
+	.toc[open] > .toc-title::before {
+		content: '▾ ';
+	}
+
+	.toc[open] > .toc-title {
+		margin-bottom: 0.5rem;
+	}
+
+	.toc-list {
+		margin: 0;
+		padding-left: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.toc-list a {
+		color: var(--ink);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+	}
+
+	.toc-list a:hover {
+		border-bottom-color: var(--purple);
+		color: var(--purple);
+	}
+
 	.explain-intro h1 {
 		font-size: 2rem;
 	}
 
-	.explain-intro h1 span[lang='en'] {
-		display: block;
-		font-size: 1.1rem;
-		font-weight: 500;
+	.explain-intro p {
+		margin-bottom: 0.65rem;
+	}
+
+	.intro-bullets {
+		margin: 0 0 0.85rem;
+		padding: 0.65rem 0.85rem 0.65rem 1.75rem;
+		background: var(--purple-soft);
+		border-left: 6px solid var(--purple);
+		border-radius: 0.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.intro-bullets li {
+		line-height: 1.45;
+	}
+
+	.overview {
+		margin: 0 0 calc(var(--space) * 2);
+		padding: 0 0 calc(var(--space) * 1.5);
+		border-bottom: 2px solid var(--grid);
+	}
+
+	.overview h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	.overview-list {
+		margin: 0 0 1rem;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.cap {
+		padding: 0;
+		border-radius: 0.5rem;
+		border-left: 6px solid var(--cap-color);
+		background: var(--cap-soft);
+		scroll-margin-top: 1rem;
+		overflow: hidden;
+	}
+
+	.cap-summary {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.9rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.cap-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.cap-summary::after {
+		content: '▸';
+		margin-left: auto;
+		color: var(--cap-color);
+		font-size: 0.9rem;
+	}
+
+	.cap[open] > .cap-summary::after {
+		content: '▾';
+	}
+
+	.cap-step {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 50%;
+		background: var(--cap-color);
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.cap-title {
+		font-family: var(--font-title);
+		font-size: 1.05rem;
+		line-height: 1.2;
+		font-weight: 700;
+	}
+
+	.cap-text {
+		margin: 0;
+		padding: 0 0.9rem 0.85rem 3.45rem;
+		line-height: 1.45;
+	}
+
+	.cap--purple {
+		--cap-color: var(--purple);
+		--cap-soft: var(--purple-soft);
+	}
+
+	.cap--blue {
+		--cap-color: var(--blue);
+		--cap-soft: #e3eef9;
+	}
+
+	.cap--orange {
+		--cap-color: var(--orange);
+		--cap-soft: #fde8c8;
+	}
+
+	.cap--green {
+		--cap-color: var(--green);
+		--cap-soft: #e3f3e4;
+	}
+
+	.overview-project {
+		margin-bottom: 0.75rem;
+	}
+
+	.overview-next a {
+		font-family: var(--font-hand);
+		font-size: 1.2rem;
+	}
+
+	.explain-top {
+		margin: calc(var(--space) * 0.5) 0 0;
+		padding-top: var(--space);
+		border-top: 2px solid var(--grid);
+		text-align: center;
+	}
+
+	.explain-top a {
+		font-family: var(--font-hand);
+		font-size: 1.25rem;
+		color: var(--ink);
+		text-decoration: none;
+		padding: 0.15rem 0.5rem;
+		background: var(--yellow);
+	}
+
+	.explain-top a:hover {
 		color: var(--purple);
 	}
 
@@ -198,7 +520,13 @@ const kindLabel: Record<Zone['kind'], string> = {
 		font-size: 0.85em;
 	}
 
-	/* --- Illustrated file map --- */
+	#was-ist-astro,
+	#was-kann-astro,
+	#astro-bauteil,
+	.zone {
+		scroll-margin-top: 1rem;
+	}
+
 	.filemap {
 		margin: 0 0 0.5rem;
 		padding: 0.5rem;
@@ -241,25 +569,17 @@ const kindLabel: Record<Zone['kind'], string> = {
 		text-align: right;
 	}
 
-	.filemap-label span[lang='en'] {
-		display: block;
-		font-size: 0.8rem;
-		font-weight: 500;
-		color: var(--zone-color);
-	}
-
 	.filemap-hint {
+		display: inline-block;
+		margin: 0 0 calc(var(--space) * 1.5);
+		padding: 0.15rem 0.35rem;
 		font-family: var(--font-hand);
-		font-size: 1.2rem;
-		color: var(--purple);
-		margin-bottom: calc(var(--space) * 1.5);
+		font-size: 1.15rem;
+		line-height: 1.5;
+		color: var(--ink);
+		background: var(--yellow);
 	}
 
-	.filemap-hint span {
-		display: block;
-	}
-
-	/* --- Zone colors (shared by map + sections) --- */
 	.is-js-build,
 	.zone--js-build {
 		--zone-color: var(--purple);
@@ -284,18 +604,47 @@ const kindLabel: Record<Zone['kind'], string> = {
 		--zone-soft: #e3f3e4;
 	}
 
-	/* --- Zone sections --- */
 	.zone {
 		margin: 0 0 calc(var(--space) * 1.5);
 		padding: 0 0 0 1rem;
 		border-left: 6px solid var(--zone-color, var(--grid));
 	}
 
-	.zone h2 {
+	.zone-acc {
+		padding: 0;
+		border-radius: 0.5rem;
+		background: var(--zone-soft, #fff);
+		overflow: hidden;
+	}
+
+	.zone-summary {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.5rem 0.65rem;
+		padding: 0.75rem 1rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.zone-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.zone-acc[open] > .zone-summary {
+		margin-bottom: 0.25rem;
+	}
+
+	.zone-acc .zone-what,
+	.zone-acc pre,
+	.zone-acc .zone-examples,
+	.zone-acc .zone-note {
+		margin-left: 1rem;
+		margin-right: 1rem;
+	}
+
+	.zone-acc .zone-note {
+		margin-bottom: 1rem;
 	}
 
 	.zone-step {
@@ -310,15 +659,8 @@ const kindLabel: Record<Zone['kind'], string> = {
 		font-size: 1rem;
 	}
 
-	.zone-heads span {
-		display: block;
+	.zone-heads {
 		line-height: 1.15;
-	}
-
-	.zone-heads span[lang='en'] {
-		font-size: 0.95rem;
-		font-weight: 500;
-		color: var(--purple);
 	}
 
 	.zone-kind {
@@ -338,10 +680,6 @@ const kindLabel: Record<Zone['kind'], string> = {
 		margin-bottom: 0.5rem;
 	}
 
-	.zone-what[lang='en'] {
-		color: #555;
-	}
-
 	.explain pre {
 		margin: 0.5rem 0 0.75rem;
 		padding: 0.75rem 1rem;
@@ -358,6 +696,37 @@ const kindLabel: Record<Zone['kind'], string> = {
 		word-break: break-word;
 	}
 
+	.zone-examples {
+		margin: 0 0 0.75rem;
+		padding: 0.65rem 0.85rem;
+		background: var(--zone-soft);
+		border-radius: 0.75rem;
+	}
+
+	.zone-examples-title {
+		margin-bottom: 0.4rem;
+		font-family: var(--font-title);
+		font-weight: 600;
+	}
+
+	.zone-examples ul {
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+
+	.zone-examples li {
+		margin-bottom: 0.35rem;
+	}
+
+	.zone-examples li:last-child {
+		margin-bottom: 0;
+	}
+
+	.zone-examples code {
+		font-size: 0.8rem;
+		word-break: break-word;
+	}
+
 	.zone-note {
 		background: var(--yellow);
 		border-radius: 0.75rem;
@@ -365,13 +734,7 @@ const kindLabel: Record<Zone['kind'], string> = {
 	}
 
 	.zone-note p {
-		margin-bottom: 0.4rem;
-	}
-
-	.zone-note p:last-child {
 		margin-bottom: 0;
-		font-size: 0.95rem;
-		color: #555;
 	}
 
 	.zone--order {
