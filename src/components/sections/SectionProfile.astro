@@ -28,13 +28,16 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 
 	<div class="profile-row">
 		{/* TODO: compress your photo under 150 KB and set a descriptive alt in cv-raw-data.json */}
-		<img
-			class="profile-photo"
-			src={photoSrc}
-			alt={photo.alt}
-			width="160"
-			height="160"
-		/>
+		{/* Wrap = ring host (img cannot use ::before for the shimmer). */}
+		<span class="profile-photo-wrap" tabindex="0">
+			<img
+				class="profile-photo"
+				src={photoSrc}
+				alt={photo.alt}
+				width="160"
+				height="160"
+			/>
+		</span>
 		<Card>
 			<ProfileContact
 				email={person.email}
@@ -95,18 +98,87 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 		flex: 1 1 12rem;
 	}
 
-	/* Keep photo under 150 KB (e.g. TinyPNG) and write a real alt in cv-raw-data.json */
-	.profile-photo {
-		/* Photo border lives here (not in global CSS). Try --blue, --pink, … */
-		--photo-border: var(--purple);
+	/* Keep photo under 150 KB (e.g. TinyPNG) and write a real alt in cv-raw-data.json.
+	   US 5 example 4 — violet gradient photo shimmer (1× on hover/focus). */
+	.profile-photo-wrap {
+		--photo-border: var(--purple-text);
 
+		position: relative;
+		display: inline-grid;
+		place-items: center;
 		width: 10rem;
 		height: 10rem;
+		flex-shrink: 0;
+		border-radius: 50%;
+		/* Solid ring (padding acts as the border). */
+		padding: 3px;
+		box-sizing: border-box;
+		background: var(--photo-border);
+		outline: none;
+	}
+
+	.profile-photo-wrap:focus-visible {
+		outline: 2px solid var(--purple-focus);
+		outline-offset: 3px;
+	}
+
+	.profile-photo {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
 		border-radius: 50%;
-		border: 2px solid var(--photo-border);
-		flex-shrink: 0;
+		display: block;
 		background: var(--purple-soft);
+	}
+
+	/* Violet gradient shimmer over the photo (img has no ::after — use wrap). */
+	.profile-photo-wrap::after {
+		content: '';
+		position: absolute;
+		/* Inside the 3px ring */
+		inset: 3px;
+		border-radius: 50%;
+		z-index: 2;
+		pointer-events: none;
+		opacity: 0;
+		background-image: linear-gradient(
+			120deg,
+			transparent 0%,
+			color-mix(in srgb, var(--purple-soft) 55%, transparent) 35%,
+			color-mix(in srgb, var(--purple) 50%, transparent) 50%,
+			color-mix(in srgb, var(--purple-text) 40%, transparent) 65%,
+			transparent 100%
+		);
+		background-size: 220% 220%;
+		background-position: 0% 50%;
+		transition: opacity 0.2s ease;
+	}
+
+	.profile-photo-wrap:hover::after,
+	.profile-photo-wrap:focus-visible::after {
+		opacity: 1;
+		/* 1× only */
+		animation: photo-bg-shimmer 1.6s ease-in-out 1;
+	}
+
+	@keyframes photo-bg-shimmer {
+		0% {
+			background-position: 0% 50%;
+		}
+		100% {
+			background-position: 100% 50%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.profile-photo-wrap:hover::after,
+		.profile-photo-wrap:focus-visible::after {
+			animation: none;
+			opacity: 0.35;
+			background-position: 50% 50%;
+		}
 	}
 
 	/* Phone: photo and contact stacked, both centered */
