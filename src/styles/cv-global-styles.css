@@ -4,7 +4,8 @@
    ============================================================================= */
 
 /* --- CUSTOMIZE ----------------------------------------------------------------
-   Change colors, fonts, --photo-border, or --card-border to make your CV stand out.
+   Change colors and fonts to make your CV stand out.
+   Card border/bg → Card.astro. Photo border → SectionProfile.astro.
    Per-card border: pass borderColor="var(--blue)" or borderColor="#5a96d4"
    -------------------------------------------------------------------------- */
 
@@ -32,11 +33,6 @@
 	--orange: #6a451d; /* AAA on soft orange + white badges */
 	--teal: #21615b; /* AAA */
 	--yellow: #ffe566; /* highlighter (use with --ink) */
-
-	/* Portrait + card border (try --purple, --blue, --pink, …) */
-	--photo-border: var(--purple);
-	--card-border: var(--photo-border); /* same as avatar by default — customize per Card */
-	--card-bg: #ffffff; /* card background */
 
 	/* Layout helpers */
 	--content-width: 40rem;

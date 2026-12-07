@@ -96,7 +96,7 @@ export interface ProfileQuoteProps {
 }
 
 export interface CardProps {
-	/** Optional border color (defaults to the avatar border / --card-border) */
+	/** Optional border color (overrides Card.astro --card-border default) */
 	borderColor?: string;
 	/** Stretch the card to full content width */
 	fullWidth?: boolean;

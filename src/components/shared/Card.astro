@@ -1,8 +1,9 @@
 ---
 /**
- * Card — white box with the same border style as the avatar by default.
+ * Card — white box with a colored border.
  *
- * Customize the border with the borderColor prop, e.g.:
+ * Defaults (--card-border, --card-bg) live in this component's <style>, not global CSS.
+ * Customize one card with the borderColor prop, e.g.:
  *   <Card borderColor="var(--blue)">...</Card>
  * or any hex color: borderColor="#5a96d4"
  */
@@ -18,8 +19,11 @@ const style = borderColor ? `--card-border: ${borderColor};` : undefined;
 </div>
 
 <style>
-	/* Card look — border matches avatar (--card-border) by default */
 	.card {
+		/* Defaults for this component only (override with borderColor prop). */
+		--card-border: var(--purple);
+		--card-bg: #ffffff;
+
 		display: flex;
 		justify-content: center;
 		background: var(--card-bg);

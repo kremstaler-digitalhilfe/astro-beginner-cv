@@ -97,6 +97,9 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 
 	/* Keep photo under 150 KB (e.g. TinyPNG) and write a real alt in cv-raw-data.json */
 	.profile-photo {
+		/* Photo border lives here (not in global CSS). Try --blue, --pink, … */
+		--photo-border: var(--purple);
+
 		width: 10rem;
 		height: 10rem;
 		object-fit: cover;
