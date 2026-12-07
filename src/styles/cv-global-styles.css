@@ -79,6 +79,14 @@ h4 {
 	margin: 0 0 0.5rem;
 }
 
+/* US 5 — underline h2 with the same violet as the job title */
+h2 {
+	text-decoration: underline;
+	text-decoration-color: var(--purple-text);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
 p {
 	margin: 0 0 0.75rem;
 }
