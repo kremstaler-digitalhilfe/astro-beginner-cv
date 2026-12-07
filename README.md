@@ -1,6 +1,7 @@
 # Interactive CV — Beginner Course
 
 - **Deployed CV:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/)
+- **Explanations:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation/)
 - **Setup guide** (step-by-step): [courses.kremstaler-digitalhilfe.at — Setup](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/setup-guide.html)
 - **Deploy guide** (GitHub Pages): [courses.kremstaler-digitalhilfe.at — Deploy](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/deploy-guide.html)
 
