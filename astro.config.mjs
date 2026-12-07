@@ -10,7 +10,7 @@ export default defineConfig({
 		icon({
 			// Only bundle the Lucide icons we use (keeps builds small)
 			include: {
-				lucide: ['mail', 'phone', 'map-pin'],
+				lucide: ['mail', 'phone', 'map-pin', 'download'],
 			},
 		}),
 	],
