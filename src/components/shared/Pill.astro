@@ -49,34 +49,68 @@ const fireConfetti = confetti
 		line-height: 1;
 		/* No underline. */
 		text-decoration: none;
-		/* Blue link color. */
-		color: var(--link);
+		/* Same violet as the border / job title. */
+		color: var(--purple-text);
 		/* Very light purple background, like a pill. */
 		background: var(--purple-soft);
+		/* Same violet as the job title — always on, so hover does not shrink the pill. */
+		border: 2px solid var(--purple-text);
+		box-sizing: border-box;
 		/* 999px makes the corners fully round. */
 		border-radius: 999px;
 		/* Space between the text and the edge of the pill. */
 		padding: 0.35rem 0.75rem;
 		/* The link text stays on one line. */
 		white-space: nowrap;
+		/* Smooth change toward the hover look (same idea as DownloadButton). */
+		transition: all 0.2s ease-in-out;
 	}
 
-	.pill:hover {
-		/* On hover: highlighter-yellow background. */
-		background: var(--yellow);
-		/* Dark ink text, readable on the yellow. */
-		color: var(--ink);
+	/* Section on screen — invert like DownloadButton rest state (dark metallic + white). */
+	.pill[aria-current='true'] {
+		color: #ffffff;
+		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+		background-image: linear-gradient(
+			160deg,
+			#3d2b54,
+			#5a4079,
+			#7a5aa0,
+			#5a4079,
+			#3d2b54
+		);
+		background-size: 100% 100%;
+		background-position: center;
+		border-color: var(--purple-text);
+		box-shadow:
+			0 3px 6px rgba(0, 0, 0, 0.12),
+			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
+			inset 0 1px 1px rgba(255, 255, 255, 0.35);
 	}
 
-	/* Link of the section on screen: stays purple, including on hover. */
-	.pill[aria-current='true'],
-	.pill[aria-current='true']:hover {
-		/* AAA text on soft purple. */
-		color: var(--purple-text);
-		/* Light purple background, instead of the hover yellow. */
-		background: var(--purple-soft);
-		/* Inner outline uses decorative light purple. */
-		box-shadow: inset 0 0 0 2px var(--purple);
+	/* US 5 example 2 — same hover invert as DownloadButton (light purple + black).
+	   Include [aria-current]:hover — attribute selector is more specific than :hover alone. */
+	.pill:hover,
+	.pill:focus-visible,
+	.pill[aria-current='true']:hover,
+	.pill[aria-current='true']:focus-visible {
+		color: #000000;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+		background-image: linear-gradient(
+			160deg,
+			#c4a8de,
+			#efe6f7,
+			#ffffff,
+			#efe6f7,
+			#c4a8de
+		);
+		background-size: 140% 140%;
+		background-position: center;
+		/* Keep the same 2px --purple-text border (no size jump). */
+		border-color: var(--purple-text);
+		box-shadow:
+			0 8px 16px rgba(0, 0, 0, 0.16),
+			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
+			inset 0 1px 1px rgba(255, 255, 255, 0.8);
 	}
 
 	.pill:focus-visible {
