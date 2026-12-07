@@ -5,6 +5,16 @@
  * Edit cv-raw-data.json instead. These types just describe what the JSON looks like.
  */
 
+export interface SectionTitles {
+	experience: string;
+	education: string;
+	keyFacts: string;
+	skills: string;
+	softSkills: string;
+	languages: string;
+	generalInformation: string;
+}
+
 export interface Person {
 	firstName: string;
 	lastName: string;
@@ -62,6 +72,8 @@ export interface CvDownloadData {
 
 export interface NavbarProps {
 	links: NavLink[];
+	/** Screen-reader name for the nav landmark (from JSON ariaNavbarLabel) */
+	ariaNavbarLabel: string;
 }
 
 export interface PillProps {
@@ -91,18 +103,26 @@ export interface CardProps {
 }
 
 export interface ExperienceProps {
+	title: string;
 	items: ExperienceItem[];
 }
 
 export interface EducationProps {
+	title: string;
 	items: EducationItem[];
 }
 
+export interface KeyFactsProps {
+	title: string;
+}
+
 export interface SkillsProps {
+	title: string;
 	items: string[];
 }
 
 export interface SoftSkillsProps {
+	title: string;
 	items: string[];
 }
 
@@ -112,6 +132,7 @@ export interface LanguageItem {
 }
 
 export interface LanguagesProps {
+	title: string;
 	items: LanguageItem[];
 }
 
@@ -121,6 +142,7 @@ export interface GeneralInfoItem {
 }
 
 export interface GeneralInformationProps {
+	title: string;
 	items: GeneralInfoItem[];
 }
 

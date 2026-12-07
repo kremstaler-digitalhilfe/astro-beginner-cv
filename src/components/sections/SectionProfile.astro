@@ -20,7 +20,7 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 <section class="cv-section profile" id="about">
 	<div class="profile-intro">
 		<h1 class="profile-name">{person.firstName} {person.lastName}</h1>
-		<h2 class="profile-title">{person.jobTitle}</h2>
+		<p class="profile-title">{person.jobTitle}</p>
 		<Card fullWidth>
 			<ProfileQuote quote={person.quote} />
 		</Card>
@@ -71,7 +71,7 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 		font-family: var(--font-hand);
 		font-size: 1.85rem;
 		font-weight: 600;
-		color: var(--purple);
+		color: var(--purple-text);
 		margin: 0;
 	}
 

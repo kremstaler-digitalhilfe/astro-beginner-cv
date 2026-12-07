@@ -17,13 +17,13 @@
 import Pill from './Pill.astro';
 import type { NavbarProps as Props } from '../../types/cv';
 
-// Astro.props = data from the parent page (index.astro → links={cv.navigationElement}).
+// Astro.props = data from the parent page (index.astro → links + ariaNavbarLabel from JSON).
 // Pill does NOT provide the links — Navbar passes each link down into Pill.
-const { links } = Astro.props;
+const { links, ariaNavbarLabel } = Astro.props;
 ---
 
-{/* <nav>: navigation landmark. The class is used by the CSS and the script. aria-label="Main" names it for screen readers. */}
-<nav class="site-navbar" aria-label="Main">
+{/* <nav>: navigation landmark. ariaNavbarLabel (from JSON) names it for screen readers. */}
+<nav class="site-navbar" aria-label={ariaNavbarLabel}>
 	{/* <ul>: the list that will hold one <li> per link. */}
 	<ul>
 		{

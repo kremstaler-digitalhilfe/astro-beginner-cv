@@ -7,11 +7,11 @@
  */
 import type { EducationProps as Props } from '../../types/cv';
 
-const { items } = Astro.props;
+const { title, items } = Astro.props;
 ---
 
 <section class="cv-section education" id="education">
-	<h3 class="section-title">Education</h3>
+	<h2 class="section-title">{title}</h2>
 	<ul class="education-list">
 		{
 			items.map((entry) => (
@@ -54,14 +54,14 @@ const { items } = Astro.props;
 	}
 
 	.education-degree {
-		font-size: 1.15rem; /* h4 — a bit smaller than h3 section titles */
+		font-size: 1.15rem; /* h4 — a bit smaller than h2 section titles */
 		margin: 0;
 	}
 
 	.education-meta {
 		font-family: var(--font-hand);
 		font-size: 1.1rem;
-		color: var(--purple);
+		color: var(--purple-text);
 		margin: 0;
 	}
 

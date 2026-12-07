@@ -141,6 +141,8 @@ const toc = [
 	{ href: '#astro-bauteil', label: 'Ein Astro-Bauteil' },
 	...zones.map((z, i) => ({ href: `#${z.id}`, label: `${i + 1}. ${z.label}` })),
 ];
+
+const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`;
 ---
 
 <article class="explain" id="top">
@@ -164,6 +166,13 @@ const toc = [
 	</details>
 
 	<header class="explain-intro" id="was-ist-astro">
+		<img
+			class="explain-goal"
+			src={goalSrc}
+			alt="Lernziel: mit Astro eine klare CV-Website aus Bauteilen bauen"
+			width="640"
+			height="360"
+		/>
 		<h1>Was ist Astro?</h1>
 		<p>
 			Astro ist ein Werkzeug, um Websites zu bauen — besonders solche mit viel Inhalt und wenig Schnickschnack:
@@ -212,7 +221,7 @@ const toc = [
 	</section>
 
 	<header class="explain-intro" id="astro-bauteil">
-		<h1>Ein Astro-Bauteil</h1>
+		<h2>Ein Astro-Bauteil</h2>
 		<p>
 			Eine <code>.astro</code>-Datei hat feste Plätze: JavaScript, HTML, CSS. Hier siehst du, was wohin kommt.
 		</p>
@@ -313,6 +322,16 @@ const toc = [
 		margin-bottom: var(--space);
 	}
 
+	.explain-goal {
+		display: block;
+		width: 100%;
+		max-width: 28rem;
+		height: auto;
+		margin: 0 auto 1rem;
+		border-radius: 0.75rem;
+		border: 2px solid var(--purple);
+	}
+
 	.toc {
 		margin: 0 0 calc(var(--space) * 1.5);
 		padding: 0.75rem 1rem;
@@ -334,7 +353,7 @@ const toc = [
 
 	.toc-title::before {
 		content: '▸ ';
-		color: var(--purple);
+		color: var(--purple-text);
 	}
 
 	.toc[open] > .toc-title::before {
@@ -361,7 +380,7 @@ const toc = [
 
 	.toc-list a:hover {
 		border-bottom-color: var(--purple);
-		color: var(--purple);
+		color: var(--purple-text);
 	}
 
 	.explain-intro h1 {
@@ -467,7 +486,7 @@ const toc = [
 	}
 
 	.cap--purple {
-		--cap-color: var(--purple);
+		--cap-color: var(--purple-text);
 		--cap-soft: var(--purple-soft);
 	}
 
@@ -512,7 +531,7 @@ const toc = [
 	}
 
 	.explain-top a:hover {
-		color: var(--purple);
+		color: var(--purple-text);
 	}
 
 	.explain code {
@@ -582,7 +601,7 @@ const toc = [
 
 	.is-js-build,
 	.zone--js-build {
-		--zone-color: var(--purple);
+		--zone-color: var(--purple-text);
 		--zone-soft: var(--purple-soft);
 	}
 

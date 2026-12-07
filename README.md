@@ -59,23 +59,31 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 /
 ├── public/
 │   ├── images/me.png     ← your profile photo
+│   ├── images/goal.png   ← used on the structure-explanation page
 │   └── cv-pdf/           ← put your PDF here
 ├── src/
-│   ├── data/cv-raw-data.json      ← your CV content
+│   ├── data/cv-raw-data.json      ← your CV content (language, titles, aria, lists…)
 │   ├── types/cv.ts       ← data shapes (usually leave alone)
-│   ├── components/       ← page sections (HTML + props)
-│   │   ├── Navbar.astro
-│   │   ├── Card.astro
-│   │   ├── Profile.astro
-│   │   ├── ProfileContact.astro
-│   │   ├── ProfileQuote.astro
-│   │   ├── Experience.astro
-│   │   ├── Education.astro
-│   │   ├── Skills.astro
-│   │   ├── SoftSkills.astro
-│   │   ├── Languages.astro
-│   │   ├── CvDownload.astro
-│   │   └── Explanation.astro  ← overview + was kommt wohin (DE)
+│   ├── components/
+│   │   ├── Explanation.astro          ← overview + was kommt wohin (DE)
+│   │   ├── sections/                  ← CV page blocks
+│   │   │   ├── SectionProfile.astro
+│   │   │   ├── SectionExperience.astro
+│   │   │   ├── SectionEducation.astro
+│   │   │   ├── SectionKeyFacts.astro
+│   │   │   ├── SectionCvDownload.astro
+│   │   │   └── SectionFooter.astro
+│   │   └── shared/                    ← reusable pieces
+│   │       ├── Navbar.astro
+│   │       ├── Pill.astro
+│   │       ├── Card.astro
+│   │       ├── ProfileContact.astro
+│   │       ├── ProfileQuote.astro
+│   │       ├── Skills.astro
+│   │       ├── SoftSkills.astro
+│   │       ├── Languages.astro
+│   │       ├── GeneralInformation.astro
+│   │       └── DownloadButton.astro   ← PDF button exercise
 │   ├── layouts/Layout.astro
 │   ├── pages/index.astro ← assembles the page from JSON
 │   ├── pages/structure-explanation.astro ← lesson page at /structure-explanation
@@ -86,12 +94,13 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 
 | Path | What it is |
 | ---- | ---------- |
-| `src/data/cv-raw-data.json` | All text and lists for the CV |
+| `src/data/cv-raw-data.json` | All text and lists for the CV (`cvLanguage`, `ariaNavbarLabel`, `sectionTitles`, person, …) |
 | `src/types/cv.ts` | TypeScript shapes for the JSON (do not edit) |
-| `src/components/` | One file per section; data comes in as props ([Astro Components docs](https://docs.astro.build/en/basics/astro-components/)) |
+| `src/components/sections/` | CV sections assembled by `index.astro` |
+| `src/components/shared/` | Smaller reusable pieces (nav, card, skills, …) |
 | `src/pages/structure-explanation.astro` | Lesson page. Open **http://localhost:4321/astro-beginner-cv/structure-explanation** while the dev server is running |
 | `src/styles/cv-global-styles.css` | Shared colors, fonts, page sheet |
-| `src/components/*.astro` `<style>` | Styles that belong to one component only (e.g. Card border) |
+| `src/components/**/*.astro` `<style>` | Styles that belong to one component only (e.g. Card border) |
 | `src/scripts/cv-global-actions.js` | Global JS helpers (e.g. `fireConfetti`) |
 | `public/images/` | Photo files served as `/images/...` |
 | `public/cv-pdf/` | PDF files served as `/cv-pdf/...` |
@@ -100,14 +109,14 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 
 ## What you edit
 
-- **`src/data/cv-raw-data.json`** — replace the demo person with your real info
+- **`src/data/cv-raw-data.json`** — replace the demo person with your real info; also set `cvLanguage`, `ariaNavbarLabel`, and `sectionTitles` if you change language/labels
 - **`public/images/me.png`** — your photo (keep it small, under 150 KB; write a clear `photo.alt` in JSON)
-- **`src/styles/cv-global-styles.css`** — change colors/fonts in the `CUSTOMIZE` zone
+- **`src/styles/cv-global-styles.css`** — change colors/fonts in the `CUSTOMIZE` zone (`--purple` for decoration, `--purple-text` for AAA text)
 - **Component `<style>` blocks** — change look of one component (example: Card border in `Card.astro`)
-- **`src/components/shared/DownloadButton.astro`** — add your PDF download button when ready
+- **`src/components/shared/DownloadButton.astro`** — build the PDF download button (starter leaves a placeholder on purpose)
 - **`public/cv-pdf/`** — place your PDF file here (e.g. `cv.pdf`)
 
-Demo person in the starter: **User Musterfrau** — replace her with you.
+Demo person in the starter: **Lorem Musterfrau** — replace her with you.
 
 ---
 
@@ -184,7 +193,7 @@ Same knobs as [js-confetti](https://github.com/loonywizard/js-confetti):
 - The **DO NOT EDIT** section of `cv-global-styles.css`
 - Component logic (loops / props) — read it to learn; don’t rewrite it for the basic tasks
 
-The PDF **button is not included on purpose** — you add it yourself.
+The PDF **button markup is left as a placeholder on purpose** in `DownloadButton.astro` — the download section is already wired; you add the real `<a>` / button yourself.
 
 ---
 

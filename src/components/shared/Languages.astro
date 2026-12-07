@@ -8,13 +8,13 @@
 import Card from './Card.astro';
 import type { LanguagesProps as Props } from '../../types/cv';
 
-const { items } = Astro.props;
+const { title, items } = Astro.props;
 ---
 
 <div class="languages" id="languages">
 	<Card>
 		<div class="skills-body">
-			<h4 class="card-title">Languages</h4>
+			<h3 class="card-title">{title}</h3>
 			<ul class="skills-list languages-list">
 				{
 					items.map((lang) => (

@@ -1,19 +1,30 @@
 {
+  "cvLanguage": "en",
   "meta": {
-    "pageTitle": "User Musterfrau — CV"
+    "pageTitle": "Lorem Musterfrau — CV"
+  },
+  "ariaNavbarLabel": "Main",
+  "sectionTitles": {
+    "experience": "Professional Experience",
+    "education": "Education",
+    "keyFacts": "Key facts",
+    "skills": "Skills",
+    "softSkills": "Soft Skills",
+    "languages": "Languages",
+    "generalInformation": "General Information"
   },
   "person": {
-    "firstName": "Lorem ipsum",
+    "firstName": "Lorem",
     "lastName": "Musterfrau",
     "jobTitle": "Junior Web Developer",
-    "quote": "I build simple, clear websites and want to grow as a frontend developer.",
-    "email": "user.musterfrau@email.com",
+    "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit — I build simple, clear websites.",
+    "email": "lorem.musterfrau@email.com",
     "phone": "+43 664 1234567",
     "address": "Lorem ipsum 12, 8010 Graz"
   },
   "photo": {
     "src": "/images/me.png",
-    "alt": "Stylized avatar of User Musterfrau, a woman with curly brown hair and round black glasses"
+    "alt": "Stylized avatar of Lorem Musterfrau, a woman with curly brown hair and round black glasses"
   },
   "navigationElement": [
     {

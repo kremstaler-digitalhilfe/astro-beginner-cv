@@ -3,10 +3,13 @@
  * SectionKeyFacts — "Key facts" section: flex wrapper for
  * Skills, Soft Skills, Languages, General Information cards.
  */
+import type { KeyFactsProps as Props } from '../../types/cv';
+
+const { title } = Astro.props;
 ---
 
 <section class="key-facts" id="key-facts">
-	<h3 class="section-title">Key facts</h3>
+	<h2 class="section-title">{title}</h2>
 	<div class="info-cards">
 		<slot />
 	</div>

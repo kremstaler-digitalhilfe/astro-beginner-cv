@@ -71,17 +71,17 @@ const fireConfetti = confetti
 	/* Link of the section on screen: stays purple, including on hover. */
 	.pill[aria-current='true'],
 	.pill[aria-current='true']:hover {
-		/* Purple text. */
-		color: var(--purple);
+		/* AAA text on soft purple. */
+		color: var(--purple-text);
 		/* Light purple background, instead of the hover yellow. */
 		background: var(--purple-soft);
-		/* Inner purple outline, without changing the pill size. */
+		/* Inner outline uses decorative light purple. */
 		box-shadow: inset 0 0 0 2px var(--purple);
 	}
 
 	.pill:focus-visible {
 		/* Outline shown for keyboard focus (Tab), not for a mouse click. */
-		outline: 2px solid var(--purple);
+		outline: 2px solid var(--purple-focus);
 		/* A small gap between the pill and that outline. */
 		outline-offset: 2px;
 	}

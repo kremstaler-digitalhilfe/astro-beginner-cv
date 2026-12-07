@@ -32,6 +32,11 @@ const DEFAULT_CONFETTI = {
  * @param {object} [options]
  */
 function fireConfetti(options = {}) {
+	// Browser setting: System Preferences → Accessibility → Display → Reduce motion
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		return;
+	}
+
 	const config = {
 		...DEFAULT_CONFETTI,
 		...options,

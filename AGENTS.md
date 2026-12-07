@@ -1,12 +1,14 @@
 ## Development
 
-When starting the dev server, use background mode:
+Start the site like learners do (see also `package.json` scripts):
 
 ```
-astro dev --background
+npm run dev
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+That runs `astro dev`. Prefer this over inventing alternate start commands.
+
+If you use Astro’s background-dev helpers in this environment (`astro dev --background`, `astro dev stop`, `astro dev status`, `astro dev logs`), keep them optional — the documented student flow remains `npm run dev`.
 
 ## Documentation
 

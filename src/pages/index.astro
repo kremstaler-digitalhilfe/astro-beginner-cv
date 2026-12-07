@@ -14,17 +14,20 @@ import SectionFooter from '../components/sections/SectionFooter.astro';
 import cv from '../data/cv-raw-data.json';
 ---
 
-<Layout title={cv.meta.pageTitle}>
-	<Navbar links={cv.navigationElement} />
+<Layout title={cv.meta.pageTitle} lang={cv.cvLanguage}>
+	<Navbar links={cv.navigationElement} ariaNavbarLabel={cv.ariaNavbarLabel} />
 	<main class="cv-sheet">
 		<SectionProfile person={cv.person} photo={cv.photo} />
-		<SectionExperience items={cv.experience} />
-		<SectionEducation items={cv.education} />
-		<SectionKeyFacts>
-			<Skills items={cv.skills} />
-			<SoftSkills items={cv.softSkills} />
-			<Languages items={cv.languages} />
-			<GeneralInformation items={cv.generalInformation} />
+		<SectionExperience title={cv.sectionTitles.experience} items={cv.experience} />
+		<SectionEducation title={cv.sectionTitles.education} items={cv.education} />
+		<SectionKeyFacts title={cv.sectionTitles.keyFacts}>
+			<Skills title={cv.sectionTitles.skills} items={cv.skills} />
+			<SoftSkills title={cv.sectionTitles.softSkills} items={cv.softSkills} />
+			<Languages title={cv.sectionTitles.languages} items={cv.languages} />
+			<GeneralInformation
+				title={cv.sectionTitles.generalInformation}
+				items={cv.generalInformation}
+			/>
 		</SectionKeyFacts>
 		<SectionCvDownload
 			heading={cv.cvDownload.heading}
