@@ -48,8 +48,12 @@
     },
     {
       "label": "Key facts",
-      "href": "#key-facts",
-      "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "confettiNumber": 60 }
+      "href": "#key-facts"
+    },
+    {
+      "label": "CV Download",
+      "href": "#cv-download",
+      "confetti": { "emojis": ["📄", "✨"], "emojiSize": 55, "confettiNumber": 50 }
     }
   ],
   "experience": [
