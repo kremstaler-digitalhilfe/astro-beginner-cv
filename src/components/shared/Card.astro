@@ -1,6 +1,6 @@
 ---
 /**
- * Card — white box with a colored border.
+ * Card — white box; border defaults to --purple-text (same violet as the job title).
  *
  * Defaults (--card-border, --card-bg) live in this component's <style>, not global CSS.
  * Customize one card with the borderColor prop, e.g.:
@@ -19,9 +19,10 @@ const style = borderColor ? `--card-border: ${borderColor};` : undefined;
 </div>
 
 <style>
+	/* US 5: soft 3D = bottom edge + shadow; lifts a little on hover. */
 	.card {
 		/* Defaults for this component only (override with borderColor prop). */
-		--card-border: var(--purple);
+		--card-border: var(--purple-text);
 		--card-bg: #ffffff;
 
 		display: flex;
@@ -30,6 +31,19 @@ const style = borderColor ? `--card-border: ${borderColor};` : undefined;
 		border: 2px solid var(--card-border);
 		border-radius: 0.75rem;
 		padding: 0.85rem 1rem;
+		/* Bottom lip + purple shadow (same violet as job title: --purple-text) */
+		box-shadow:
+			0 2px 0 var(--card-border),
+			0 8px 16px color-mix(in srgb, var(--purple-text) 28%, transparent);
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.card:hover {
+		/* Lift the card a few pixels */
+		transform: translateY(-3px);
+		box-shadow:
+			0 3px 0 var(--card-border),
+			0 14px 24px color-mix(in srgb, var(--purple-text) 36%, transparent);
 	}
 
 	.card--full {
