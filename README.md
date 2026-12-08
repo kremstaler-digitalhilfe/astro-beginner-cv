@@ -228,9 +228,12 @@ License texts are kept in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 ## GitHub Project setup (trainers)
 
-Local helper (gitignored): `scripts/setup-github-project.sh`
+Local helpers (gitignored):
 
-Creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
+- `scripts/setup-github-project.sh` — initial board (1× each ticket)
+- `scripts/add-github-project-participant-tickets.sh` — add extras for more participants
+
+**Setup** creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
 
 Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `jq`.
 
@@ -244,8 +247,18 @@ Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `j
 ./scripts/setup-github-project.sh <project-number>
 ```
 
+**Participants** (after setup, when the board already has 1×): add `(N - 1)` extra copies of each US + Bonus **per Gruppe**. Example: `4` → +3 copies × 6 tickets × 3 Gruppen = 54 items.
+
+```sh
+./scripts/add-github-project-participant-tickets.sh 6 4
+```
+
+```sh
+./scripts/add-github-project-participant-tickets.sh <project-number> <participants-per-group>
+```
+
 Afterward in the board UI: **Group by → Gruppe**.  
-Do **not** re-run on a board that already has the tickets — it will create duplicates.
+Do **not** re-run either script on a board that already has the expected tickets — both will create duplicates.
 
 ---
 
