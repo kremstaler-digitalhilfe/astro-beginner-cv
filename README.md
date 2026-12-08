@@ -44,10 +44,12 @@ This page is the `Explanation` component (`src/components/Explanation.astro`), s
 
 An illustrated file map shows the four zones, top to bottom:
 
-- **JavaScript between `---`** — runs when the page is built (imports, props, variables)
+- **JavaScript between `---`** — only when the page is created (imports, props, variables); not sent as-is to the browser
 - **HTML** — the visible structure; `{ }` drops in a value from the top
 - **CSS in `<style>`** — applies only to this component, not the whole page
-- **JavaScript in `<script>`** — runs in the browser, only for this component
+- **JavaScript in `<script>`** — ends up in the finished HTML and runs in the browser
+
+Compare with a commented sample file (**Code anschauen**): [ExampleComponent.astro](https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/blob/main/src/components/ExampleComponent.astro) — learning only, not used on the site.
 
 Each zone also notes when something belongs in a shared/global file instead (e.g. `cv-global-styles.css`). The CV page itself is unchanged.
 
@@ -66,6 +68,7 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 │   ├── types/cv.ts       ← data shapes (usually leave alone)
 │   ├── components/
 │   │   ├── Explanation.astro          ← overview + was kommt wohin (DE)
+│   │   ├── ExampleComponent.astro     ← learning sample (not used on the site)
 │   │   ├── sections/                  ← CV page blocks
 │   │   │   ├── SectionProfile.astro
 │   │   │   ├── SectionExperience.astro

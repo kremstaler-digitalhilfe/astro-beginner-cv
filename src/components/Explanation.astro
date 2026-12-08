@@ -3,6 +3,8 @@
  * Structure explanation — Astro overview + beginner guide to a .astro file.
  * German only for now; English page later.
  */
+import { Icon } from 'astro-icon/components';
+
 type CapTone = 'purple' | 'blue' | 'orange' | 'green';
 
 type Capability = {
@@ -22,7 +24,7 @@ const capabilities: Capability[] = [
 	{
 		id: 'cap-components',
 		title: 'Bauteile (.astro)',
-		text: 'HTML, CSS und Build-JavaScript in einer Datei — wiederverwendbar.',
+		text: 'HTML, CSS und JavaScript (nur beim Erstellen der Seite) in einer Datei — wiederverwendbar.',
 		tone: 'blue',
 	},
 	{
@@ -40,19 +42,19 @@ const capabilities: Capability[] = [
 	{
 		id: 'cap-public',
 		title: 'Dateien (public/)',
-		text: 'Bilder, PDFs und andere Assets ohne Extra-Schritt.',
+		text: 'Bilder, PDFs und andere Dateien: einfach in public/ legen — Astro kopiert sie mit, ohne Extra-Code.',
 		tone: 'purple',
 	},
 	{
 		id: 'cap-islands',
 		title: 'Inseln (andere Frameworks)',
-		text: 'Braucht du etwas Fertiges, das nur als React- oder Vue-Komponente existiert — z. B. einen Datepicker wie react-day-picker? Dann bindest du genau dieses Bauteil als Insel ein. Der Rest der Seite bleibt normales Astro-HTML. Offiziell u. a. React, Vue, Svelte; Angular geht über Community-Integrationen.',
+		text: 'Braucht du etwas Fertiges, das nur als React- oder Vue-Komponente existiert — z. B. einen Datepicker wie react-day-picker? Dann bindest du genau dieses Bauteil als Insel ein. Der Rest der Seite bleibt normales Astro-HTML. Offizielle Integrationen gibt es beispielsweise für React, Vue, Svelte. Angular geht über Community-Integrationen.',
 		tone: 'blue',
 	},
 	{
 		id: 'cap-deploy',
 		title: 'Build & Deploy',
-		text: 'Ein fertiger Ordner für GitHub Pages, Netlify und Co.',
+		text: 'Aus dem Programmcode wird ein Ordner erstellt, den Tools wie GitHub Pages, Netlify usw. weiterverwenden können.',
 		tone: 'orange',
 	},
 ];
@@ -73,8 +75,8 @@ const zones: Zone[] = [
 		id: 'zone-build',
 		tag: '--- … ---',
 		kind: 'js-build',
-		label: 'Oben: JavaScript (beim Bauen)',
-		what: 'Zwischen den drei Strichen. Läuft einmal auf deinem Computer, wenn Astro die Seite baut. Bereitet Daten vor. Der Besucher sieht diesen Code nie. (Anders als Punkt 4.)',
+		label: 'Oben: JavaScript (nur beim Erstellen)',
+		what: 'Zwischen den drei Strichen. Existiert nur vor dem Build: Astro wertet ihn aus und baut HTML — dieser Code kommt nicht so im Browser an. Hier Daten vorbereiten. (Anders als Punkt 4.)',
 		code: `---
 import Card from './Card.astro';
 const name = 'Anna';
@@ -113,7 +115,7 @@ const name = 'Anna';
 		tag: '<script> … </script>',
 		kind: 'js-browser',
 		label: 'Unten: JavaScript (im Browser)',
-		what: 'In einem <script>-Block. Läuft später beim Besucher — jedes Mal, wenn die Seite offen ist. Reagiert auf Klicks. Viele Bauteile brauchen keins. (Anders als Punkt 1.)',
+		what: 'In einem <script>-Block. Landet am Ende im fertigen HTML und läuft im Browser — jedes Mal, wenn die Seite offen ist. Reagiert auf Klicks. Viele Bauteile brauchen keins. (Anders als Punkt 1.)',
 		code: `<script>
   const btn = document.querySelector('button');
   btn.addEventListener('click', () => alert('Hi'));
@@ -170,8 +172,8 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 			class="explain-goal"
 			src={goalSrc}
 			alt="Lernziel: mit Astro eine klare CV-Website aus Bauteilen bauen"
-			width="640"
-			height="360"
+			width="1536"
+			height="1024"
 		/>
 		<h1>Was ist Astro?</h1>
 		<p>
@@ -212,18 +214,16 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 			}
 		</div>
 		<p class="overview-project">
-			Dieses CV ist so ein Astro-Projekt: Daten in <code>cv-raw-data.json</code>, Abschnitte als Bauteile,
+			Dieser CV ist so ein Astro-Projekt: Daten in <code>cv-raw-data.json</code>, Abschnitte als Bauteile,
 			unten die Dateistruktur eines <code>.astro</code>-Bauteils.
-		</p>
-		<p class="overview-next">
-			<a href="#astro-bauteil">Weiter: Ein Astro-Bauteil →</a>
 		</p>
 	</section>
 
 	<header class="explain-intro" id="astro-bauteil">
 		<h2>Ein Astro-Bauteil</h2>
 		<p>
-			Eine <code>.astro</code>-Datei hat feste Plätze: JavaScript, HTML, CSS. Hier siehst du, was wohin kommt.
+			Eine <code>.astro</code>-Datei hat feste Bestandteile: JavaScript, HTML, CSS. Hier siehst du, was wohin
+			kommt.
 		</p>
 	</header>
 
@@ -231,7 +231,7 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		<h2><span class="zone-heads">Die Reihenfolge</span></h2>
 		<p>Immer in dieser Reihenfolge:</p>
 		<pre><code>{`---
-// JavaScript (beim Bauen)
+// JavaScript (nur beim Erstellen)
 ---
 
 <!-- HTML -->
@@ -252,10 +252,18 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	</figure>
 
 	<p>
-		JavaScript steht zweimal da — oben und unten — weil es zwei Momente gibt. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
+		JavaScript steht zweimal da: oben nur beim Erstellen (nie im Browser); unten als <code>&lt;script&gt;</code> im
+		fertigen HTML. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
 	</p>
 
 	<p class="filemap-hint">Klicke auf eine Zeile → springe dorthin.</p>
+
+	<p class="example-code-link">
+		<a
+			href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/blob/main/src/components/ExampleComponent.astro"
+			target="_blank"
+			rel="noopener noreferrer">Code anschauen</a>
+	</p>
 
 	{
 		zones.map((zone, index) => (
@@ -264,6 +272,9 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 					<span class="zone-step">{index + 1}</span>
 					<span class="zone-heads">{zone.label}</span>
 					<span class="zone-kind">{kindLabel[zone.kind]}</span>
+					<span class="zone-toggle" aria-hidden="true">
+						<Icon name="lucide:chevron-down" size={18} />
+					</span>
 				</summary>
 
 				<p class="zone-what">{zone.what}</p>
@@ -297,13 +308,32 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	</p>
 </article>
 
-{/* Open the target accordion when jumping via TOC / filemap hash */}
+{/* Open the target accordion when jumping via TOC / filemap hash.
+   Zone accordions (1–4) are exclusive: opening one closes the others. */}
 <script>
+	const zoneAccordions = Array.from(document.querySelectorAll('.zone-acc')).filter(
+		(el): el is HTMLDetailsElement => el instanceof HTMLDetailsElement,
+	);
+
+	function closeOtherZones(except: HTMLDetailsElement | null) {
+		for (const acc of zoneAccordions) {
+			if (acc !== except) acc.open = false;
+		}
+	}
+
+	for (const acc of zoneAccordions) {
+		acc.addEventListener('toggle', () => {
+			if (acc.open) closeOtherZones(acc);
+		});
+	}
+
 	function openHashTarget() {
 		const id = location.hash.slice(1);
 		if (!id) return;
 		const el = document.getElementById(id);
-		if (el instanceof HTMLDetailsElement) el.open = true;
+		if (!(el instanceof HTMLDetailsElement)) return;
+		if (el.classList.contains('zone-acc')) closeOtherZones(el);
+		el.open = true;
 	}
 	openHashTarget();
 	window.addEventListener('hashchange', openHashTarget);
@@ -328,8 +358,7 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		max-width: 28rem;
 		height: auto;
 		margin: 0 auto 1rem;
-		border-radius: 0.75rem;
-		border: 2px solid var(--purple);
+		background: transparent;
 	}
 
 	.toc {
@@ -509,11 +538,6 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		margin-bottom: 0.75rem;
 	}
 
-	.overview-next a {
-		font-family: var(--font-hand);
-		font-size: 1.2rem;
-	}
-
 	.explain-top {
 		margin: calc(var(--space) * 0.5) 0 0;
 		padding-top: var(--space);
@@ -590,13 +614,22 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 
 	.filemap-hint {
 		display: inline-block;
-		margin: 0 0 calc(var(--space) * 1.5);
+		margin: 0 0 0.75rem;
 		padding: 0.15rem 0.35rem;
 		font-family: var(--font-hand);
 		font-size: 1.15rem;
 		line-height: 1.5;
 		color: var(--ink);
 		background: var(--yellow);
+	}
+
+	.example-code-link {
+		margin: 0 0 calc(var(--space) * 1.5);
+	}
+
+	.example-code-link a {
+		font-family: var(--font-hand);
+		font-size: 1.2rem;
 	}
 
 	.is-js-build,
@@ -648,6 +681,24 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 
 	.zone-summary::-webkit-details-marker {
 		display: none;
+	}
+
+	.zone-summary::marker {
+		content: none;
+	}
+
+	.zone-toggle {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		margin-left: 0.15rem;
+		color: var(--zone-color);
+		transition: transform 0.15s ease;
+	}
+
+	.zone-acc[open] > .zone-summary .zone-toggle {
+		transform: rotate(180deg);
 	}
 
 	.zone-acc[open] > .zone-summary {

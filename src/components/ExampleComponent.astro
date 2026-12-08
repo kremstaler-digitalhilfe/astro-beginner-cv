@@ -1,0 +1,47 @@
+---
+/**
+ * Nur zum Lernen — nirgends auf der Website eingebunden.
+ * Zum Vergleich mit den 4 Akkordeons auf /structure-explanation.
+ *
+ * Reihenfolge in jeder .astro-Datei:
+ *   1) --- … ---   JavaScript (nur beim Erstellen)
+ *   2) HTML        was man sieht
+ *   3) <style>     Aussehen (nur dieses Bauteil)
+ *   4) <script>    Klicks & Co. im Browser (optional)
+ */
+
+// Zone 1 — nur beim Erstellen, nicht im Browser
+
+// Andere Datei holen
+import Card from './shared/Card.astro';
+
+// Variable mit dem Text „Anna“
+const name = 'Anna';
+
+// Daten von außen, z. B. <ExampleComponent email="…" />
+const { email } = Astro.props;
+---
+
+<!-- Zone 2 — HTML: die sichtbare Struktur. {name} kommt von oben. -->
+<Card>
+	<h1>Hallo {name}</h1>
+	<p>Willkommen auf meiner Seite.</p>
+	{email && <p>{email}</p>}
+	<button type="button">Sag Hi</button>
+</Card>
+
+<!-- Zone 3 — CSS nur für dieses Bauteil. Ganze Seite → cv-global-styles.css -->
+<style>
+	h1 {
+		color: purple;
+	}
+	p {
+		font-size: 1.1rem;
+	}
+</style>
+
+<!-- Zone 4 — landet im fertigen HTML; im Browser: Knopf finden und bei Klick „Hi“ zeigen -->
+<script>
+	const btn = document.querySelector('button');
+	btn?.addEventListener('click', () => alert('Hi'));
+</script>
