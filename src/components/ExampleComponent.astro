@@ -4,13 +4,13 @@
  * Zum Vergleich mit den 4 Akkordeons auf /structure-explanation.
  *
  * Reihenfolge in jeder .astro-Datei:
- *   1) --- … ---   JavaScript (nur beim Erstellen)
- *   2) HTML        was man sieht
- *   3) <style>     Aussehen (nur dieses Bauteil)
- *   4) <script>    Klicks & Co. im Browser (optional)
+ *   1) --- … ---   JavaScript (Daten vorbereiten, nicht im Browser)
+ *   2) HTML        (sichtbare Struktur der Seite)
+ *   3) <style>     CSS (Aussehen nur für dieses Bauteil)
+ *   4) <script>    JavaScript (im Browser auf Nutzer reagieren, optional)
  */
 
-// Zone 1 — nur beim Erstellen, nicht im Browser
+// Zone 1 — Daten vorbereiten, nicht im Browser
 
 // Andere Datei holen
 import Card from './shared/Card.astro';
@@ -22,7 +22,7 @@ const name = 'Anna';
 const { email } = Astro.props;
 ---
 
-<!-- Zone 2 — HTML: die sichtbare Struktur. {name} kommt von oben. -->
+<!-- Zone 2 — HTML: die sichtbare Struktur. {name} kommt vom JavaScript-Code. -->
 <Card>
 	<h1>Hallo {name}</h1>
 	<p>Willkommen auf meiner Seite.</p>
@@ -40,7 +40,7 @@ const { email } = Astro.props;
 	}
 </style>
 
-<!-- Zone 4 — landet im fertigen HTML; im Browser: Knopf finden und bei Klick „Hi“ zeigen -->
+<!-- Zone 4 — im Browser auf Nutzer reagieren (z. B. Klick) -->
 <script>
 	const btn = document.querySelector('button');
 	btn?.addEventListener('click', () => alert('Hi'));

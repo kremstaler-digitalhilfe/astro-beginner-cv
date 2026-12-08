@@ -64,6 +64,7 @@ type Zone = {
 	tag: string;
 	kind: 'js-build' | 'html' | 'css' | 'js-browser';
 	label: string;
+	hint: string;
 	what: string;
 	code: string;
 	examples?: { code: string; meaning: string }[];
@@ -75,8 +76,9 @@ const zones: Zone[] = [
 		id: 'zone-build',
 		tag: '--- … ---',
 		kind: 'js-build',
-		label: 'Oben: JavaScript (nur beim Erstellen)',
-		what: 'Zwischen den drei Strichen. Existiert nur vor dem Build: Astro wertet ihn aus und baut HTML — dieser Code kommt nicht so im Browser an. Hier Daten vorbereiten. (Anders als Punkt 4.)',
+		label: 'Oben: JavaScript',
+		hint: 'Daten vorbereiten, nicht im Browser',
+		what: 'Zwischen den drei Strichen. Hier bereitest du Daten vor (Import, Variablen, Props) — einmal beim Erstellen der Seite. Mit { } nutzt du diese Werte im HTML.',
 		code: `---
 import Card from './Card.astro';
 const name = 'Anna';
@@ -93,7 +95,8 @@ const name = 'Anna';
 		tag: '<h1> <p> …',
 		kind: 'html',
 		label: 'Mitte: HTML',
-		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert von oben.',
+		hint: 'sichtbare Struktur der Seite',
+		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert vom JavaScript-Code.',
 		code: `<h1>Hallo {name}</h1>
 <p>Willkommen auf meiner Seite.</p>`,
 		note: 'Normales HTML. Neu ist nur { }.',
@@ -103,6 +106,7 @@ const name = 'Anna';
 		tag: '<style> … </style>',
 		kind: 'css',
 		label: 'Unten: CSS',
+		hint: 'Aussehen nur für dieses Bauteil',
 		what: 'In einem <style>-Block. Gilt nur für dieses Bauteil, nicht für die ganze Seite.',
 		code: `<style>
   h1 { color: purple; }
@@ -114,8 +118,9 @@ const name = 'Anna';
 		id: 'zone-browser',
 		tag: '<script> … </script>',
 		kind: 'js-browser',
-		label: 'Unten: JavaScript (im Browser)',
-		what: 'In einem <script>-Block. Landet am Ende im fertigen HTML und läuft im Browser — jedes Mal, wenn die Seite offen ist. Reagiert auf Klicks. Viele Bauteile brauchen keins. (Anders als Punkt 1.)',
+		label: 'Unten: JavaScript',
+		hint: 'im Browser auf Nutzer reagieren',
+		what: 'In einem <script>-Block. Hier reagierst du im Browser auf den Nutzer (z. B. Klicks). Der Code landet im fertigen HTML. Viele Bauteile brauchen keinen <script>-Block.',
 		code: `<script>
   const btn = document.querySelector('button');
   btn.addEventListener('click', () => alert('Hi'));
@@ -231,14 +236,16 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		<h2><span class="zone-heads">Die Reihenfolge</span></h2>
 		<p>Immer in dieser Reihenfolge:</p>
 		<pre><code>{`---
-// JavaScript (nur beim Erstellen)
+// JavaScript (Daten vorbereiten, nicht im Browser)
 ---
 
-<!-- HTML -->
+<!-- HTML (sichtbare Struktur der Seite) -->
 
-<style>  /* CSS, nur diese Datei */ </style>
-<script> // JavaScript (im Browser) </script>`}</code></pre>
+<style>  /* CSS (Aussehen nur für dieses Bauteil) */ </style>
+<script> // JavaScript (im Browser auf Nutzer reagieren) </script>`}</code></pre>
 	</section>
+
+	<p class="filemap-hint">Klicke auf einen der farbigen Blöcke — dann siehst du die Erklärung darunter.</p>
 
 	<figure class="filemap" aria-label="Zonen in einer Astro-Datei">
 		{
@@ -252,11 +259,9 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	</figure>
 
 	<p>
-		JavaScript steht zweimal da: oben nur beim Erstellen (nie im Browser); unten als <code>&lt;script&gt;</code> im
-		fertigen HTML. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
+		JavaScript steht zweimal da: oben Daten vorbereiten (nicht im Browser); unten im Browser auf den Nutzer
+		reagieren. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
 	</p>
-
-	<p class="filemap-hint">Klicke auf eine Zeile → springe dorthin.</p>
 
 	<p class="example-code-link">
 		<a
@@ -270,7 +275,10 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 			<details id={zone.id} class:list={['zone', 'zone-acc', `zone--${zone.kind}`]}>
 				<summary class="zone-summary">
 					<span class="zone-step">{index + 1}</span>
-					<span class="zone-heads">{zone.label}</span>
+					<span class="zone-heads-wrap">
+						<span class="zone-heads">{zone.label}</span>
+						<span class="zone-hint">({zone.hint})</span>
+					</span>
 					<span class="zone-kind">{kindLabel[zone.kind]}</span>
 					<span class="zone-toggle" aria-hidden="true">
 						<Icon name="lucide:chevron-down" size={18} />
@@ -671,8 +679,8 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 
 	.zone-summary {
 		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
+		align-items: flex-start;
+		flex-wrap: nowrap;
 		gap: 0.5rem 0.65rem;
 		padding: 0.75rem 1rem;
 		cursor: pointer;
@@ -687,12 +695,30 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		content: none;
 	}
 
+	.zone-heads-wrap {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.zone-hint {
+		font-family: var(--font-body, inherit);
+		font-size: 0.9rem;
+		font-weight: 500;
+		line-height: 1.25;
+		color: var(--ink);
+		opacity: 0.85;
+	}
+
 	.zone-toggle {
 		display: inline-flex;
 		flex-shrink: 0;
 		align-items: center;
 		justify-content: center;
 		margin-left: 0.15rem;
+		margin-top: 0.15rem;
 		color: var(--zone-color);
 		transition: transform 0.15s ease;
 	}
@@ -719,6 +745,7 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 
 	.zone-step {
 		display: inline-flex;
+		flex-shrink: 0;
 		align-items: center;
 		justify-content: center;
 		width: 1.8rem;
@@ -734,7 +761,8 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	}
 
 	.zone-kind {
-		margin-left: auto;
+		flex-shrink: 0;
+		margin-top: 0.2rem;
 		font-family: var(--font-title);
 		font-size: 0.7rem;
 		font-weight: 700;
