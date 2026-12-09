@@ -26,3 +26,6 @@ pnpm-debug.log*
 # local workshop helpers (not part of the Astro app)
 scripts/setup-github-project.sh
 scripts/add-github-project-participant-tickets.sh
+scripts/invite-github-org-members.sh
+scripts/invite-github-project-collaborators.sh
+scripts/lookup-github-users-by-email.sh

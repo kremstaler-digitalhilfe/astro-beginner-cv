@@ -232,6 +232,9 @@ Local helpers (gitignored):
 
 - `scripts/setup-github-project.sh` — initial board (1× each ticket)
 - `scripts/add-github-project-participant-tickets.sh` — add extras for more participants
+- `scripts/invite-github-project-collaborators.sh` — add users to a Project board only (GitHub usernames)
+- `scripts/invite-github-org-members.sh` — invite to the org by email (optional)
+- `scripts/lookup-github-users-by-email.sh` — try `GET /search/users` for public emails only
 
 **Setup** creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
 
@@ -259,6 +262,22 @@ Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `j
 
 Afterward in the board UI: **Group by → Gruppe**.  
 Do **not** re-run either script on a board that already has the expected tickets — both will create duplicates.
+
+**Invite to Project board only** (no org membership; needs GitHub **usernames**, not emails). Default role: **WRITER**.
+
+```sh
+gh auth login -h github.com -s project
+./scripts/invite-github-project-collaborators.sh 3 alice bob
+```
+
+**Invite to org by email** (optional; needs `admin:org`):
+
+```sh
+gh auth login -h github.com -s admin:org,read:org,project
+./scripts/invite-github-org-members.sh person@example.com
+```
+
+Both invite scripts also accept `--file path/to/list.txt` (one entry per line; keep that file local / untracked).
 
 ---
 
