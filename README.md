@@ -33,6 +33,39 @@ Other useful commands:
 
 ---
 
+## Commit your work (Git)
+
+If `npm run dev` is still running in the **same** Git Bash / terminal where you want to type Git commands, **stop it first**, then commit, then start the site again.
+
+### 1. Stop the local site
+
+| OS | How to stop |
+| :-- | :---------- |
+| **macOS** | Focus the terminal, then press **`Ctrl` + `C`** |
+| **Windows** (Git Bash / PowerShell / CMD) | Focus the terminal, then press **`Ctrl` + `C`** |
+
+You should get the prompt back (`$` or `>`). The site at localhost will stop until you start it again.
+
+### 2. Three steps to commit
+
+```sh
+git add .
+git commit -m "short message about what you did"
+git push
+```
+
+Example message: `user story 2` or `pdf download button`.
+
+### 3. Start the site again
+
+```sh
+npm run dev
+```
+
+Tip: you can also keep `npm run dev` running in one terminal and open a **second** terminal for Git — then you do not need to stop/restart. Stopping is mainly useful when you only have one window open.
+
+---
+
 ## Structure explanation
 
 **http://localhost:4321/astro-beginner-cv/structure-explanation** — only while `npm run dev` is running.
@@ -74,6 +107,7 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 │   │   │   ├── SectionExperience.astro
 │   │   │   ├── SectionEducation.astro
 │   │   │   ├── SectionKeyFacts.astro
+│   │   │   ├── SectionWhyHireMe.astro ← Why hire me? (task to do)
 │   │   │   ├── SectionCvDownload.astro
 │   │   │   └── SectionFooter.astro
 │   │   └── shared/                    ← reusable pieces
@@ -86,6 +120,7 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 │   │       ├── SoftSkills.astro
 │   │       ├── Languages.astro
 │   │       ├── GeneralInformation.astro
+│   │       ├── WhyHireMe.astro        ← Why hire me? (task to do)
 │   │       └── DownloadButton.astro   ← PDF button exercise
 │   ├── layouts/Layout.astro
 │   ├── pages/index.astro ← assembles the page from JSON
@@ -232,11 +267,12 @@ Local helpers (gitignored):
 
 - `scripts/setup-github-project.sh` — initial board (1× each ticket)
 - `scripts/add-github-project-participant-tickets.sh` — add extras for more participants
+- `scripts/update-github-project-user-story-bodies.sh` — rewrite existing draft bodies (e.g. language fix) without creating tickets
 - `scripts/invite-github-project-collaborators.sh` — add users to a Project board only (GitHub usernames)
 - `scripts/invite-github-org-members.sh` — invite to the org by email (optional)
 - `scripts/lookup-github-users-by-email.sh` — try `GET /search/users` for public emails only
 
-**Setup** creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
+**Setup** creates on an org Project: field **Gruppe** (swimlanes), **27 draft tickets** (5 US + 4 Bonuses × 3 Gruppen), bilingual EN/DE bodies, and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
 
 Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `jq`.
 
@@ -250,7 +286,7 @@ Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `j
 ./scripts/setup-github-project.sh <project-number>
 ```
 
-**Participants** (after setup, when the board already has 1×): add `(N - 1)` extra copies of each US + Bonus **per Gruppe**. Example: `4` → +3 copies × 6 tickets × 3 Gruppen = 54 items.
+**Participants** (after setup, when the board already has 1×): add `(N - 1)` extra copies of each US + Bonus **per Gruppe**. Example: `4` → +3 copies × 9 tickets × 3 Gruppen = 81 items.
 
 ```sh
 ./scripts/add-github-project-participant-tickets.sh 6 4
@@ -262,6 +298,12 @@ Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `j
 
 Afterward in the board UI: **Group by → Gruppe**.  
 Do **not** re-run either script on a board that already has the expected tickets — both will create duplicates.
+
+**Update bodies only** (no new tickets; matches by title):
+
+```sh
+./scripts/update-github-project-user-story-bodies.sh 3
+```
 
 **Invite to Project board only** (no org membership; needs GitHub **usernames**, not emails). Default role: **WRITER**.
 

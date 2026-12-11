@@ -1,0 +1,27 @@
+---
+/**
+ * Why Hire Me — pitch section for recruiters.
+ * The shared component WhyHireMe.astro is a task to do (like DownloadButton).
+ * Data comes from cv-raw-data.json → whyHireMe.
+ *
+ * Layout: section stack (title + content).
+ */
+import WhyHireMe from '../shared/WhyHireMe.astro';
+import type { WhyHireMeSectionProps as Props } from '../../types/cv';
+
+const { title, intro, reasons } = Astro.props;
+---
+
+<section class="cv-section why-hire" id="why-hire-me">
+	<h2 class="section-title">{title}</h2>
+	<WhyHireMe intro={intro} reasons={reasons} />
+</section>
+
+<style>
+	.why-hire {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space);
+		width: 100%;
+	}
+</style>

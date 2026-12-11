@@ -9,6 +9,7 @@ import SoftSkills from '../components/shared/SoftSkills.astro';
 import Languages from '../components/shared/Languages.astro';
 import GeneralInformation from '../components/shared/GeneralInformation.astro';
 import SectionKeyFacts from '../components/sections/SectionKeyFacts.astro';
+import SectionWhyHireMe from '../components/sections/SectionWhyHireMe.astro';
 import SectionCvDownload from '../components/sections/SectionCvDownload.astro';
 import SectionFooter from '../components/sections/SectionFooter.astro';
 import cv from '../data/cv-raw-data.json';
@@ -29,6 +30,11 @@ import cv from '../data/cv-raw-data.json';
 				items={cv.generalInformation}
 			/>
 		</SectionKeyFacts>
+		<SectionWhyHireMe
+			title={cv.sectionTitles.whyHireMe}
+			intro={cv.whyHireMe.intro}
+			reasons={cv.whyHireMe.reasons}
+		/>
 		<SectionCvDownload
 			heading={cv.cvDownload.heading}
 			buttonLabel={cv.cvDownload.buttonLabel}

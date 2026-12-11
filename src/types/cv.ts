@@ -13,6 +13,7 @@ export interface SectionTitles {
 	softSkills: string;
 	languages: string;
 	generalInformation: string;
+	whyHireMe: string;
 }
 
 export interface Person {
@@ -66,6 +67,11 @@ export interface CvDownloadData {
 	heading: string;
 	buttonLabel: string;
 	file: string;
+}
+
+export interface WhyHireMeData {
+	intro: string;
+	reasons: string[];
 }
 
 /* Props each component receives (from index.astro) */
@@ -155,6 +161,17 @@ export interface CvDownloadProps {
 export interface DownloadButtonProps {
 	buttonLabel: string;
 	file: string;
+}
+
+export interface WhyHireMeProps {
+	intro?: string;
+	reasons: string[];
+}
+
+export interface WhyHireMeSectionProps {
+	title: string;
+	intro?: string;
+	reasons: string[];
 }
 
 export interface FooterData {

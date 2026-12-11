@@ -11,7 +11,8 @@
     "skills": "Skills",
     "softSkills": "Soft Skills",
     "languages": "Languages",
-    "generalInformation": "General Information"
+    "generalInformation": "General Information",
+    "whyHireMe": "Why hire me?"
   },
   "person": {
     "firstName": "Lorem",
@@ -89,6 +90,15 @@
     { "label": "Driving license", "value": "Class B" },
     { "label": "Status", "value": "Lorem ipsum" }
   ],
+  "whyHireMe": {
+    "intro": "I bring curiosity, clear communication, and a habit of shipping small, working pieces.",
+    "reasons": [
+      "I learn fast and ask good questions",
+      "I write HTML/CSS that stays readable",
+      "I care about accessibility basics (alt text, focus, contrast)",
+      "I finish what I start — even the small tickets"
+    ]
+  },
   "cvDownload": {
     "heading": "Download my CV",
     "buttonLabel": "Open PDF",
