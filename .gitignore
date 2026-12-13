@@ -23,10 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# local workshop helpers (not part of the Astro app)
+# local workshop helpers (not part of the Astro app / not for attendees)
+scripts/README.md
+scripts/create-github-project.sh
+scripts/bootstrap-github-project.sh
 scripts/setup-github-project.sh
 scripts/add-github-project-participant-tickets.sh
-scripts/update-github-project-user-story-bodies.sh
-scripts/invite-github-org-members.sh
-scripts/invite-github-project-collaborators.sh
-scripts/lookup-github-users-by-email.sh

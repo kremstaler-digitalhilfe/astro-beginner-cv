@@ -24,7 +24,7 @@ const capabilities: Capability[] = [
 	{
 		id: 'cap-components',
 		title: 'Bauteile (.astro)',
-		text: 'HTML, CSS und JavaScript (nur beim Erstellen der Seite) in einer Datei — wiederverwendbar.',
+		text: 'HTML, CSS und Frontmatter (JavaScript nur beim Laden/Erstellen der Seite) in einer Datei — wiederverwendbar.',
 		tone: 'blue',
 	},
 	{
@@ -76,9 +76,9 @@ const zones: Zone[] = [
 		id: 'zone-build',
 		tag: '--- … ---',
 		kind: 'js-build',
-		label: 'Oben: JavaScript',
-		hint: 'Daten vorbereiten, nicht im Browser',
-		what: 'Zwischen den drei Strichen. Hier bereitest du Daten vor (Import, Variablen, Props) — einmal beim Erstellen der Seite. Mit { } nutzt du diese Werte im HTML.',
+		label: 'Oben: Frontmatter',
+		hint: 'JavaScript beim Laden — Daten vorbereiten, nicht im Browser',
+		what: 'Zwischen den drei Strichen — dieser Block heißt Frontmatter. Hier läuft JavaScript einmal beim Erstellen (Laden) der Seite: Import, Variablen, Props. Mit { } nutzt du diese Werte im HTML. Der Code bleibt nicht als JavaScript im Browser.',
 		code: `---
 import Card from './Card.astro';
 const name = 'Anna';
@@ -88,7 +88,7 @@ const name = 'Anna';
 			{ code: "const name = 'Anna'", meaning: 'Variable machen' },
 			{ code: 'const { email } = Astro.props', meaning: 'Daten annehmen' },
 		],
-		note: 'Brauchst du nichts davon? Dann kannst du diesen Teil leer lassen. Faustregel: Daten vorbereiten → hier oben.',
+		note: 'Brauchst du nichts davon? Dann kannst du den Frontmatter leer lassen. Faustregel: Daten vorbereiten → hier oben (Frontmatter).',
 	},
 	{
 		id: 'zone-html',
@@ -96,7 +96,7 @@ const name = 'Anna';
 		kind: 'html',
 		label: 'Mitte: HTML',
 		hint: 'sichtbare Struktur der Seite',
-		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert vom JavaScript-Code.',
+		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert aus dem Frontmatter.',
 		code: `<h1>Hallo {name}</h1>
 <p>Willkommen auf meiner Seite.</p>`,
 		note: 'Normales HTML. Neu ist nur { }.',
@@ -135,7 +135,7 @@ const name = 'Anna';
 ];
 
 const kindLabel: Record<Zone['kind'], string> = {
-	'js-build': 'JavaScript',
+	'js-build': 'Frontmatter',
 	html: 'HTML',
 	css: 'CSS',
 	'js-browser': 'JavaScript',
@@ -227,8 +227,8 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	<header class="explain-intro" id="astro-bauteil">
 		<h2>Ein Astro-Bauteil</h2>
 		<p>
-			Eine <code>.astro</code>-Datei hat feste Bestandteile: JavaScript, HTML, CSS. Hier siehst du, was wohin
-			kommt.
+			Eine <code>.astro</code>-Datei hat feste Bestandteile: Frontmatter (JavaScript beim Laden), HTML, CSS.
+			Hier siehst du, was wohin kommt.
 		</p>
 	</header>
 
@@ -236,7 +236,7 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 		<h2><span class="zone-heads">Die Reihenfolge</span></h2>
 		<p>Immer in dieser Reihenfolge:</p>
 		<pre><code>{`---
-// JavaScript (Daten vorbereiten, nicht im Browser)
+// Frontmatter: JavaScript beim Laden (Daten vorbereiten, nicht im Browser)
 ---
 
 <!-- HTML (sichtbare Struktur der Seite) -->
@@ -259,8 +259,9 @@ const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`
 	</figure>
 
 	<p>
-		JavaScript steht zweimal da: oben Daten vorbereiten (nicht im Browser); unten im Browser auf den Nutzer
-		reagieren. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
+		JavaScript steht zweimal da: oben im <strong>Frontmatter</strong> (beim Laden / Erstellen der Seite, nicht im
+		Browser); unten im <code>&lt;script&gt;</code> im Browser auf den Nutzer reagieren. Details bei
+		<a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
 	</p>
 
 	<p class="example-code-link">
